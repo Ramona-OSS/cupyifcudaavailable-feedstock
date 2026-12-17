@@ -1,7 +1,7 @@
 About cupyifcudaavailable-feedstock
 ===================================
 
-Feedstock license: [BSD-3-Clause](https://github.com/ramona-oss/fs-feedstock/blob/main/LICENSE.txt)
+Feedstock license: [BSD-3-Clause](https://github.com/ramona-oss/cupyifcudaavailable-feedstock/blob/main/LICENSE.txt)
 
 Home: https://github.com/Ramona-OSS/cupyifcudaavailable-feedstock
 
@@ -18,8 +18,8 @@ Current build status
 <table><tr>
     <td>All platforms:</td>
     <td>
-      <a href="https://github.com/ramona-oss/fs-feedstock/actions/workflows/conda-build.yml">
-        <img src="https://github.com/ramona-oss/fs-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
+      <a href="https://github.com/ramona-oss/cupyifcudaavailable-feedstock/actions/workflows/conda-build.yml">
+        <img src="https://github.com/ramona-oss/cupyifcudaavailable-feedstock/actions/workflows/conda-build.yml/badge.svg?event=push&branch=main">
       </a>
     </td>
   </tr>
