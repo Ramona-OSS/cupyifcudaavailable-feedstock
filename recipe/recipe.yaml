@@ -1,0 +1,51 @@
+schema_version: 1
+
+context:
+  version: "1.0.0"
+  # Raise this for a new build. 1.0.0 build 0 was uploaded by hand.
+  build: 1
+  # The solver prefers the higher build number. Adding 300 makes it take the cuda
+  # build whenever __cuda is available.
+  number: ${{ build + 300 if with_cuda else build }}
+
+package:
+  name: cupyifcudaavailable
+  version: ${{ version }}
+
+build:
+  number: ${{ number }}
+  noarch: generic
+  # Other packages select a variant with "cupyifcudaavailable =*=cuda*". Keep the prefixes.
+  string: ${{ "cuda" if with_cuda else "cpu" }}_${{ number }}
+
+requirements:
+  run:
+    - if: with_cuda
+      then:
+        - __cuda
+        - cupy
+
+tests:
+  # CI has no GPU. conda-forge.yml sets CONDA_OVERRIDE_CUDA, so that the cuda build
+  # can be installed there.
+  - if: with_cuda
+    then:
+      script:
+        - ls "${PREFIX}"/conda-meta/cupyifcudaavailable-*-cuda_*.json
+        - ls "${PREFIX}"/conda-meta/cupy-core-*.json
+    else:
+      script:
+        - ls "${PREFIX}"/conda-meta/cupyifcudaavailable-*-cpu_*.json
+        - if ls "${PREFIX}"/conda-meta/cupy-core-*.json; then exit 1; fi
+
+about:
+  homepage: https://github.com/Ramona-OSS/cupyifcudaavailable-feedstock
+  summary: Allows noarch packages to depend on cupy without large downloads
+  description: |
+    Installs cupy on machines where conda detects CUDA, and nothing elsewhere.
+  license: BSD-3-Clause
+  license_file: LICENSE
+
+extra:
+  recipe-maintainers:
+    - hmaarrfk
